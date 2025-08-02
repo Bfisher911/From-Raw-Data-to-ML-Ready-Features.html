@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Scalable Data Wrangling with BigQuery & Colab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-arrow {
+            color: #94D2BD;
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+        .kpi-value {
+            font-weight: 900;
+            color: #EE9B00;
+        }
+        .kpi-label {
+            color: #005F73;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <header class="bg-[#005F73] text-white p-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2">From Raw Data to ML-Ready Features</h1>
+        <p class="text-lg md:text-xl max-w-3xl mx-auto text-[#94D2BD]">A visual guide to the lab on scalable data wrangling with BigQuery and Colab.</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+            <section id="challenge" class="lg:col-span-2 bg-white rounded-lg shadow-lg p-8 flex flex-col md:flex-row items-center justify-around text-center">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-2xl font-bold text-[#005F73] mb-2">The Challenge: Big Data</h2>
+                    <p class="text-gray-600">Start with the massive NYC Yellow Taxi dataset.</p>
+                </div>
+                <div class="flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-12">
+                    <div class="kpi">
+                        <p class="text-6xl kpi-value">1.6B+</p>
+                        <p class="text-xl kpi-label">Rows to Process</p>
+                    </div>
+                    <div class="kpi">
+                        <p class="text-6xl kpi-value">120+</p>
+                        <p class="text-xl kpi-label">GB of Data</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="workflow" class="lg:col-span-2 bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-center text-[#005F73] mb-8">The Professional Workflow</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="text-center p-4 rounded-md bg-gray-100 w-full md:w-1/4">
+                        <p class="text-5xl mb-2">1️⃣</p>
+                        <h3 class="font-bold text-[#0A9396]">Environment Setup</h3>
+                        <p class="text-sm text-gray-600">Configure GCP & authorize Colab.</p>
+                    </div>
+                    <div class="flow-arrow hidden md:block">→</div>
+                    <div class="flow-arrow block md:hidden transform rotate-90">→</div>
+                    <div class="text-center p-4 rounded-md bg-gray-100 w-full md:w-1/4">
+                        <p class="text-5xl mb-2">2️⃣</p>
+                        <h3 class="font-bold text-[#0A9396]">Explore & Estimate</h3>
+                        <p class="text-sm text-gray-600">Inspect schema and run cost-saving dry runs.</p>
+                    </div>
+                    <div class="flow-arrow hidden md:block">→</div>
+                     <div class="flow-arrow block md:hidden transform rotate-90">→</div>
+                    <div class="text-center p-4 rounded-md bg-gray-100 w-full md:w-1/4">
+                        <p class="text-5xl mb-2">3️⃣</p>
+                        <h3 class="font-bold text-[#0A9396]">Transform Data</h3>
+                        <p class="text-sm text-gray-600">Execute SQL to clean & engineer features.</p>
+                    </div>
+                    <div class="flow-arrow hidden md:block">→</div>
+                     <div class="flow-arrow block md:hidden transform rotate-90">→</div>
+                    <div class="text-center p-4 rounded-md bg-gray-100 w-full md:w-1/4">
+                        <p class="text-5xl mb-2">4️⃣</p>
+                        <h3 class="font-bold text-[#0A9396]">Verify & Analyze</h3>
+                        <p class="text-sm text-gray-600">Load into Pandas to validate the results.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cost-control" class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-[#005F73] mb-4">Smart Cloud Practice: The Dry Run</h2>
+                <p class="text-gray-600 mb-6">Before executing a query, a "dry run" estimates the data to be processed. This is the most critical cost-control measure, preventing accidental scans of the entire 120 GB table and ensuring queries stay within the 1 TB monthly free tier.</p>
+                <div class="chart-container h-64 md:h-80">
+                    <canvas id="costControlChart"></canvas>
+                </div>
+            </section>
+
+            <section id="optimization" class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-[#005F73] mb-4">The Power of Optimization</h2>
+                <p class="text-gray-600 mb-6">The lab uses two key BigQuery features to make future queries drastically faster and cheaper.</p>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold text-[#0A9396]">1. Partitioning by Date</h3>
+                        <p class="text-gray-600">Data is physically stored in daily "folders." A query for one week only scans 7 partitions, not the whole table.</p>
+                        <div class="mt-2 flex flex-wrap gap-2 p-3 bg-blue-50 rounded-md border-2 border-dashed border-blue-200">
+                            <div class="p-2 bg-[#94D2BD] text-white rounded text-sm font-mono">2022-01-01</div>
+                            <div class="p-2 bg-[#94D2BD] text-white rounded text-sm font-mono">2022-01-02</div>
+                            <div class="p-2 bg-[#94D2BD] text-white rounded text-sm font-mono">...</div>
+                            <div class="p-2 bg-[#94D2BD] text-white rounded text-sm font-mono">2022-06-30</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-[#0A9396]">2. Clustering</h3>
+                        <p class="text-gray-600">Within each daily partition, data is sorted by columns like `vendor_id`. This allows BigQuery to jump directly to the relevant data blocks.</p>
+                         <div class="mt-2 p-3 bg-orange-50 rounded-md border-2 border-dashed border-orange-200">
+                            <p class="font-mono text-sm text-gray-500">[Unsorted Data]</p>
+                            <p class="text-2xl text-center text-[#EE9B00] my-2">→</p>
+                            <p class="font-mono text-sm text-[#CA6702]">[Data sorted by Vendor ID]</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="feature-engineering" class="lg:col-span-2 bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-center text-[#005F73] mb-2">The Heart of the Lab: Feature Engineering</h2>
+                <p class="text-center text-gray-600 max-w-2xl mx-auto mb-8">The core task is transforming raw columns into new, valuable features using a single, powerful SQL query. This enriches the data for machine learning.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-[#0A9396] mb-4">Distribution of Passenger Groups</h3>
+                        <p class="text-gray-600 mb-4">The `passenger_count` number is binned into meaningful categories. The bar chart shows that 'solo' riders are the most common in the sample.</p>
+                        <div class="chart-container h-80">
+                            <canvas id="paxGroupChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-[#0A9396] mb-4">Proportion of "Big Tips"</h3>
+                        <p class="text-gray-600 mb-4">A binary flag, `is_big_tip`, is created for tips >= 20%. This creates a target variable for a future classification model.</p>
+                        <div class="chart-container h-80">
+                            <canvas id="tipProportionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="payoff" class="lg:col-span-2 bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-center text-[#005F73] mb-2">The Payoff: Validated, ML-Ready Data</h2>
+                <p class="text-center text-gray-600 max-w-2xl mx-auto mb-8">The final step bridges the gap from data engineering to data science. The clean, enriched data is loaded from BigQuery into a familiar Pandas DataFrame for validation and analysis.</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-gray-500 rounded-lg">
+                        <caption class="p-5 text-lg font-semibold text-left text-gray-900 bg-gray-50">
+                            Validation with `df.describe()`
+                            <p class="mt-1 text-sm font-normal text-gray-500">Summary statistics confirm the transformations. Note the `is_big_tip` is a binary flag (min 0, max 1) and `tip_percent` has a reasonable average.</p>
+                        </caption>
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+                            <tr>
+                                <th scope="col" class="px-6 py-3"></th>
+                                <th scope="col" class="px-6 py-3">passenger_count</th>
+                                <th scope="col" class="px-6 py-3">trip_distance</th>
+                                <th scope="col" class="px-6 py-3">tip_percent</th>
+                                <th scope="col" class="px-6 py-3">is_big_tip</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">count</th>
+                                <td class="px-6 py-4">1000.0</td>
+                                <td class="px-6 py-4">1000.0</td>
+                                <td class="px-6 py-4">985.0</td>
+                                <td class="px-6 py-4">1000.0</td>
+                            </tr>
+                            <tr class="bg-gray-50 border-b">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">mean</th>
+                                <td class="px-6 py-4">1.45</td>
+                                <td class="px-6 py-4">3.41</td>
+                                <td class="px-6 py-4">16.85</td>
+                                <td class="px-6 py-4">0.48</td>
+                            </tr>
+                             <tr class="bg-white border-b">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">std</th>
+                                <td class="px-6 py-4">0.91</td>
+                                <td class="px-6 py-4">4.21</td>
+                                <td class="px-6 py-4">8.12</td>
+                                <td class="px-6 py-4">0.50</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">max</th>
+                                <td class="px-6 py-4">6.0</td>
+                                <td class="px-6 py-4">45.5</td>
+                                <td class="px-6 py-4">55.5</td>
+                                <td class="px-6 py-4">1.0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="bg-[#005F73] text-white mt-8 p-8">
+        <div class="container mx-auto text-center">
+            <h2 class="text-2xl font-bold mb-4">Key Learning Outcomes</h2>
+            <ul class="max-w-md mx-auto text-left space-y-2">
+                <li class="flex items-center"><span class="text-[#94D2BD] mr-2">✔️</span> Authenticate Colab to GCP</li>
+                <li class="flex items-center"><span class="text-[#94D2BD] mr-2">✔️</span> Programmatically explore BigQuery data</li>
+                <li class="flex items-center"><span class="text-[#94D2BD] mr-2">✔️</span> Perform cost-estimation dry runs</li>
+                <li class="flex items-center"><span class="text-[#94D2BD] mr-2">✔️</span> Engineer features with complex SQL</li>
+                <li class="flex items-center"><span class="text-[#94D2BD] mr-2">✔️</span> Explain and use partitioning/clustering</li>
+                <li class="flex items-center"><span class="text-[#94D2BD] mr-2">✔️</span> Bridge BigQuery and Pandas for analysis</li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        function wrapLabel(label, maxWidth) {
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+
+            words.forEach(word => {
+                if ((currentLine + word).length > maxWidth) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        const brilliantBlues = {
+            darkTeal: '#005F73',
+            mediumTeal: '#0A9396',
+            lightTeal: '#94D2BD',
+            paleYellow: '#E9D8A6',
+            gold: '#EE9B00',
+            darkOrange: '#CA6702',
+            burntOrange: '#BB3E03',
+            darkRed: '#AE2012',
+            maroon: '#9B2226'
+        };
+
+        const costControlCtx = document.getElementById('costControlChart').getContext('2d');
+        new Chart(costControlCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['1 TB Free Tier Remaining', 'Lab Query Cost'],
+                datasets: [{
+                    label: 'Data Processed',
+                    data: [1024, 5], 
+                    backgroundColor: [
+                        brilliantBlues.mediumTeal,
+                        brilliantBlues.gold
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Lab Query vs. 1TB Monthly Free Tier (GB)',
+                        font: { size: 16, weight: 'bold' },
+                        color: brilliantBlues.darkTeal
+                    },
+                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+                }
+            }
+        });
+
+        const paxGroupCtx = document.getElementById('paxGroupChart').getContext('2d');
+        new Chart(paxGroupCtx, {
+            type: 'bar',
+            data: {
+                labels: ['solo', 'small_group', 'large_group'],
+                datasets: [{
+                    label: 'Number of Trips',
+                    data: [720, 270, 10],
+                    backgroundColor: [
+                        brilliantBlues.mediumTeal,
+                        brilliantBlues.lightTeal,
+                        brilliantBlues.paleYellow,
+                    ],
+                    borderColor: brilliantBlues.darkTeal,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: false
+                    },
+                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+                }
+            }
+        });
+
+        const tipProportionCtx = document.getElementById('tipProportionChart').getContext('2d');
+        new Chart(tipProportionCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Big Tip (>= 20%)', 'Regular Tip (< 20%)'],
+                datasets: [{
+                    label: 'Proportion',
+                    data: [48, 52],
+                    backgroundColor: [
+                        brilliantBlues.gold,
+                        brilliantBlues.darkTeal
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    title: {
+                        display: false
+                    },
+                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
